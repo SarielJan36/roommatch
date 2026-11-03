@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoomMatch - אפיון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 15mm 14mm 16mm 14mm; }
+  :root {
+    --primary: #4338CA;
+    --primary-light: #EEF2FF;
+    --coral: #F97316;
+    --pos: #15803D;
+    --amber: #B45309;
+    --neg: #B91C1C;
+    --ink: #0F172A;
+    --muted: #64748B;
+    --line: #CBD5E1;
+    --bg-soft: #F8FAFC;
+    --wf-ink: #475569;
+    --wf-fill: #E2E8F0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Assistant", "Heebo", "Segoe UI", Arial, sans-serif;
+    color: var(--ink); background: #fff;
+    font-size: 10pt; line-height: 1.5; margin: 0;
+  }
+  h1, h2, h3, h4 { font-family: "Heebo", sans-serif; line-height: 1.3; margin: 0; }
+  h2 {
+    font-size: 16pt; color: var(--primary); display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 2px solid var(--primary); padding-bottom: 4px; margin: 18px 0 10px;
+  }
+  h2 .pts { font-size: 9.5pt; color: var(--muted); font-weight: 500; }
+  h3 { font-size: 12pt; margin: 12px 0 5px; }
+  h4 { font-size: 10.5pt; margin: 10px 0 4px; color: var(--primary); }
+  p { margin: 0 0 7px; }
+  ul, ol { margin: 0 0 8px; padding-inline-start: 20px; }
+  li { margin-bottom: 2px; }
+  .pb { page-break-before: always; }
+  .avoid { page-break-inside: avoid; break-inside: avoid; }
+  .muted { color: var(--muted); }
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; direction: ltr; unicode-bidi: isolate; }
+
+  /* cover */
+  .cover { height: 262mm; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .cover .course { color: var(--muted); font-size: 10.5pt; line-height: 1.6; }
+  .logo {
+    width: 76px; height: 76px; border-radius: 18px; background: var(--primary);
+    display: flex; align-items: center; justify-content: center; margin: 70px 0 16px;
+  }
+  .logo svg { width: 42px; height: 42px; }
+  .cover h1 { font-size: 38pt; font-weight: 800; color: var(--primary); }
+  .cover .tag { font-size: 14pt; margin-top: 4px; }
+  .cover .lead { color: var(--muted); max-width: 150mm; margin-top: 14px; font-size: 10.5pt; }
+  .toc { width: 140mm; margin-top: 18px; font-size: 10pt; }
+  .toc div { display: flex; justify-content: space-between; border-bottom: 1px solid #E2E8F0; padding: 4px 0; }
+  .who { width: 140mm; margin-top: auto; border-collapse: collapse; font-size: 10.5pt; }
+  .who td { border: 1px solid var(--line); padding: 6px 10px; text-align: right; }
+  .who td.h { background: var(--primary-light); font-weight: 700; width: 32%; }
+
+  /* tables */
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9.6pt; }
+  th, td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; text-align: right; }
+  th { background: var(--primary-light); color: var(--ink); font-weight: 700; }
+  td.k { font-weight: 700; background: var(--bg-soft); width: 22%; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  .tag-core { display: inline-block; background: var(--primary-light); color: var(--primary); border-radius: 999px; padding: 0 7px; font-size: 8pt; font-weight: 700; margin-inline-start: 4px; }
+
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 9px 13px; margin-bottom: 10px; background: #fff; }
+  .card h4 { margin-top: 0; }
+  .callout { background: var(--primary-light); border-inline-start: 4px solid var(--primary); padding: 7px 12px; border-radius: 4px; margin: 8px 0 12px; }
+  .flow { display: flex; gap: 6px; align-items: stretch; margin: 8px 0 12px; }
+  .flow .st { flex: 1; border: 1.5px solid var(--primary); border-radius: 8px; padding: 6px 8px; text-align: center; font-size: 9pt; }
+  .flow .st b { display: block; color: var(--primary); font-family: "Heebo", sans-serif; }
+  .flow .ar { align-self: center; color: var(--muted); font-size: 12pt; }
+  .formula { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; margin: 6px 0; text-align: center; line-height: 1.7; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+  /* palette */
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 6px 0 10px; }
+  .sw { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-size: 8.8pt; }
+  .sw .c { height: 30px; }
+  .sw .t { padding: 4px 7px; }
+  .sw .t b { display: block; }
+
+  /* ---------- wireframes ---------- */
+  .wf-title { font-family: "Heebo", sans-serif; font-weight: 700; margin: 12px 0 5px; }
+  .wf { border: 2px solid var(--wf-ink); border-radius: 6px; background: #fff; font-size: 8.5pt; color: var(--wf-ink); overflow: hidden; margin-bottom: 5px; }
+  .wf .url { border-bottom: 1.5px solid var(--wf-ink); padding: 4px 8px; display: flex; gap: 8px; align-items: center; background: var(--wf-fill); }
+  .wf .url .dots { letter-spacing: 2px; }
+  .wf .url .addr { flex: 1; background: #fff; border: 1px solid var(--wf-ink); border-radius: 10px; padding: 0 8px; direction: ltr; text-align: left; font-size: 7.8pt; }
+  .wf .bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid var(--wf-ink); padding: 5px 10px; }
+  .wf .body { padding: 8px 10px; }
+  .box { border: 1.5px dashed var(--wf-ink); border-radius: 4px; padding: 5px 8px; }
+  .solid { border: 1.5px solid var(--wf-ink); border-radius: 6px; padding: 5px 8px; }
+  .wbtn { display: inline-block; border: 1.5px solid var(--wf-ink); background: var(--wf-ink); color: #fff; border-radius: 4px; padding: 2px 9px; font-weight: 700; }
+  .wbtn.o { background: #fff; color: var(--wf-ink); }
+  .wchip { display: inline-block; border: 1px solid var(--wf-ink); border-radius: 999px; padding: 0 7px; font-size: 7.8pt; margin-inline-end: 3px; }
+  .ring { width: 38px; height: 38px; border-radius: 50%; border: 3.5px solid var(--wf-ink); display: flex; align-items: center; justify-content: center; font-weight: 800; flex: none; }
+  .ring.big { width: 64px; height: 64px; font-size: 14pt; border-width: 5px; }
+  .av { width: 30px; height: 30px; border-radius: 50%; background: var(--wf-fill); border: 1px solid var(--wf-ink); display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .col { flex: 1; }
+  .bar-m { height: 6px; background: var(--wf-fill); border-radius: 3px; position: relative; }
+  .bar-m i { position: absolute; inset-inline-start: 0; top: 0; bottom: 0; background: var(--wf-ink); border-radius: 3px; }
+  .ann { display: inline-block; background: var(--coral); color: #fff; border-radius: 50%; width: 15px; height: 15px; font-size: 7.5pt; font-weight: 700; text-align: center; line-height: 15px; margin-inline-start: 3px; font-style: normal; }
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 14px; font-size: 8.8pt; margin: 3px 0 10px; }
+  .wf table { font-size: 8pt; margin: 4px 0; }
+  .wf th, .wf td { padding: 2px 6px; }
+  .wf th { background: var(--wf-fill); }
+  .phone { width: 31%; border: 2px solid var(--wf-ink); border-radius: 16px; overflow: hidden; font-size: 7.8pt; color: var(--wf-ink); display: flex; flex-direction: column; }
+  .phone .pbody { padding: 6px; flex: 1; }
+  .phone .tabbar { border-top: 1.5px solid var(--wf-ink); display: flex; justify-content: space-around; padding: 3px 0; font-size: 7.3pt; }
+  .opt { border: 1.5px solid var(--wf-ink); border-radius: 5px; text-align: center; padding: 4px 0; flex: 1; }
+  .opt.on { background: var(--wf-ink); color: #fff; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<div class="cover">
+  <div class="course">אוניברסיטת בן-גוריון בנגב · בניית מערכות מבוססות WEB<br>פרויקט הקורס, חלק א': אפיון</div>
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>
+    </svg>
+  </div>
+  <h1>RoomMatch</h1>
+  <div class="tag">התאמת שותפים לדירה לסטודנטים בבאר שבע</div>
+  <div class="lead">אפליקציית Web שמחשבת ציון התאמה בין סטודנטים שמחפשים שותפים, לפי תקציב, שכונה והרגלי חיים, ומסבירה במילים על מה הציון מבוסס. היא גם מציעה קבוצות של שלושה שותפים שמתאימים זה לזה.</div>
+
+  <div class="toc">
+    <div><span>1. הסבר כללי על האפליקציה</span><span>2</span></div>
+    <div><span>2. אפיון חוויית המשתמש (UX)</span><span>3</span></div>
+    <div><span>3. אפיון עמודי האפליקציה</span><span>4</span></div>
+    <div><span>4. אפיון תהליך עיבוד המידע</span><span>6</span></div>
+    <div><span>5. אפיון ממשק המשתמש (UI) ושרטוטי מסך</span><span>8</span></div>
+    <div><span>6. שימוש בכלי AI ותהליך קבלת החלטות</span><span>11</span></div>
+    <div><span>נספח: מודל נתונים וממשק שרת ראשוני</span><span>12</span></div>
+  </div>
+
+  <table class="who">
+    <tr><td class="h" rowspan="2">מגישים</td><td>[שם מלא] · ת.ז. [מספר]</td></tr>
+    <tr><td>[שם מלא] · ת.ז. [מספר]</td></tr>
+    <tr><td class="h">תאריך הגשה</td><td>נובמבר 2026</td></tr>
+  </table>
+</div>
+
+<!-- ===================== SUMMARY + 1 ===================== -->
+<div class="pb"></div>
+<h3 style="margin-top:0">תקציר</h3>
+<p><b>RoomMatch</b> עוזרת לסטודנטים למצוא שותפים לדירה שבאמת מתאימים להם. כל משתמש ממלא שאלון קצר: תקציב, שכונות, מועד כניסה והרגלי חיים (ניקיון, שעות שינה, אורחים, עישון ועוד), ומסמן כמה כל דבר חשוב לו.
+השרת מסנן את מי שלא מתאים בכלל (למשל תקציב שלא חופף), מחשב לכל מועמד <b>ציון התאמה הדדי</b> בין 0 ל-100 ומסביר אותו במילים, למשל "שתיכן לא מעשנות ושתיכן הולכות לישון מאוחר". כששני משתמשים לוחצים "רוצה להכיר" זה על זה, פרטי הקשר שלהם נחשפים.</p>
+
+<div class="flow">
+  <div class="st"><b>1. ממלאים</b>שאלון של 4 שלבים, בערך 3 דקות</div><div class="ar">←</div>
+  <div class="st"><b>2. השרת מחשב</b>סינון וציון התאמה מוסבר לכל מועמד</div><div class="ar">←</div>
+  <div class="st"><b>3. בוחרים</b>עוברים על ההתאמות ולוחצים "רוצה להכיר"</div><div class="ar">←</div>
+  <div class="st"><b>4. מתחברים</b>בהתאמה הדדית נחשפים פרטי הקשר</div>
+</div>
+
+<h2>1. הסבר כללי על האפליקציה <span class="pts">15 נק'</span></h2>
+
+<h3>הבעיה</h3>
+<p>בכל קיץ אלפי סטודנטים בבאר שבע מחפשים שותפים לדירה. רוב החיפוש קורה בקבוצות פייסבוק וביד2: מודעות בטקסט חופשי, בלי סינון אמיתי, ובלי מידע על מה שבאמת קובע אם החיים המשותפים יצליחו, כמו ניקיון, שעות שינה, אורחים ורעש.
+התוצאה היא עשרות הודעות ושיחות היכרות עם אנשים שלא מתאימים, ולא מעט שותפויות שמתפרקות באמצע השנה.</p>
+
+<h3>הפתרון</h3>
+<p>במקום לגלול במודעות, המשתמש מקבל <b>רשימה מדורגת ומוסברת</b>: קודם מי שהכי מתאים לו, עם הסבר למה ואיפה צפויים חיכוכים.
+האפליקציה מיועדת לסטודנטים בבאר שבע, ולכן היא מכירה את השכונות (ד', ו' הישנה, ב', רמות, העיר העתיקה) ואת המרחק שלהן מהקמפוס. בנוסף היא יודעת להציע <b>קבוצה של שלושה שותפים</b> שכל זוג בה מתאים, ולא רק שותף אחד.</p>
+
+<h3>עמידה בדרישות האפליקציה</h3>
+<table>
+  <tr><td class="k">לפחות 4 עמודים מקושרים</td>
+      <td>5 עמודים: כניסה והרשמה ← שאלון פרופיל ← ההתאמות שלי ↔ פרופיל מועמד ↔ התאמות הדדיות. המעבר ביניהם הוא דרך סרגל ניווט, כרטיסי המועמדים וכפתורי פעולה (סעיף 3).</td></tr>
+  <tr><td class="k">שירות מרכזי בעל ערך (מעבר למידע סטטי)</td>
+      <td>חישוב ציון התאמה הדדי ומוסבר לכל זוג משתמשים, והצעת קבוצות שותפים. התוצאה שונה לכל משתמש ומשתנה כשהוא או אחרים מעדכנים פרופיל.</td></tr>
+  <tr><td class="k">איסוף מידע מהמשתמש</td>
+      <td>הרשמה, שאלון פרופיל מפורט (פרטים, דירה, 8 הרגלים ורמת חשיבות לכל אחד), סימון "רוצה להכיר", חסימה ודיווח.</td></tr>
+  <tr><td class="k">פונקציונליות משמעותית: לקוח ← שרת ← בסיס נתונים ← לקוח</td>
+      <td>תשובות השאלון נשלחות לשרת, נבדקות ונשמרות בבסיס הנתונים. השרת שולף משם את המועמדים הרלוונטיים, מריץ סינון ואלגוריתם ציון, ומחזיר ללקוח רשימה מדורגת עם הסברים שמוצגת על המסך (סעיף 4).</td></tr>
+</table>
+
+<h3>היקף: מה נכלל בגרסה הראשונה ומה לא</h3>
+<table>
+  <tr><th style="width:50%">בגרסה הראשונה</th><th>מחוץ להיקף (רעיונות להמשך)</th></tr>
+  <tr><td>הרשמה, התחברות ושאלון פרופיל</td><td>צ'אט בתוך האפליקציה (בינתיים פרטי הקשר נחשפים אחרי התאמה הדדית)</td></tr>
+  <tr><td>סינון, ציון התאמה הדדי והסבר במילים</td><td>פרסום דירות עם תמונות ומפה</td></tr>
+  <tr><td>הצעת קבוצות של שלושה שותפים</td><td>אימות סטודנט במייל האוניברסיטה</td></tr>
+  <tr><td>"רוצה להכיר" וחשיפת פרטי קשר בהתאמה הדדית</td><td>התראות במייל על התאמות חדשות</td></tr>
+  <tr><td>השהיית פרופיל ("מצאתי דירה"), חסימה ודיווח</td><td></td></tr>
+</table>
+
+<!-- ===================== 2 ===================== -->
+<h2 class="pb">2. אפיון חוויית המשתמש (UX) <span class="pts">15 נק'</span></h2>
+
+<h3>א. מי הם המשתמשים העיקריים?</h3>
+<div class="grid2">
+  <div class="card avoid">
+    <h4>נועה, 22, סטודנטית בשנה ב' להנדסה</h4>
+    גרה במעונות ורוצה לעבור באוקטובר לדירה בשכונה ד' עם עוד שתי שותפות. התקציב שלה 1,400 עד 1,900 ₪ לחודש. מסודרת, הולכת לישון מאוחר, ולא מעשנת, וזה תנאי מבחינתה. מחפשת בעיקר מהטלפון.
+    <b>רוצה:</b> לא לבזבז ערבים על פגישות עם אנשים שלא מתאימים, ולמצוא קבוצה שלמה ולא רק שותפה אחת.
+  </div>
+  <div class="card avoid">
+    <h4>עידו, 25, סטודנט לתואר שני</h4>
+    גר בדירה בו' הישנה, ושותף אחד עוזב בפברואר. צריך מחליף לחדר הפנוי, מהר, ובלי להתראיין עם 30 אנשים. שקט, עובד מהבית, ואורחים רק לפעמים.
+    <b>רוצה:</b> שרק מי שבאמת מתאים יפנה אליו, ושהמספר שלו לא יפורסם לכולם.
+  </div>
+</div>
+<p><b>משתמשים משניים:</b> סטודנטים חדשים מחוץ לבאר שבע שלא מכירים אף אחד בעיר, סטודנטים בחילופי סטודנטים ועולים חדשים.</p>
+
+<h3>ב. מהם הצרכים שהאפליקציה מבקשת לתת להם מענה?</h3>
+<table>
+  <tr><th style="width:30%">צורך</th><th>איך RoomMatch עונה עליו</th></tr>
+  <tr><td>לסנן מהר את מי שלא רלוונטי</td><td>סינון אוטומטי לפי תקציב חופף, שכונה משותפת, מועד כניסה והעדפת מגדר, עוד לפני שרואים מועמד.</td></tr>
+  <tr><td>לדעת מראש אם החיים המשותפים יעבדו</td><td>שאלון הרגלים עם רמת חשיבות לכל הרגל, וציון התאמה שמבוסס עליהם ולא רק על כסף ומיקום.</td></tr>
+  <tr><td>להבין למה מישהו מתאים</td><td>כל ציון מגיע עם 3 נקודות התאמה ונקודה אחת של "שימו לב", ובפרופיל המועמד יש פירוק מלא לפי כל הרגל.</td></tr>
+  <tr><td>למצוא קבוצה, לא רק אדם אחד</td><td>הצעת שלישיות שבהן כל זוג מתאים, עם תקציב ושכונה משותפים לכולם.</td></tr>
+  <tr><td>פרטיות וביטחון</td><td>טלפון ושם משפחה נחשפים רק בהתאמה הדדית. אפשר לחסום, לדווח ולהשהות פרופיל.</td></tr>
+</table>
+
+<h3>ג. מהו השירות המרכזי שהאפליקציה מספקת?</h3>
+<p><b>חישוב התאמה מוסבר בין שותפים פוטנציאליים.</b> על בסיס תשובות השאלון של כל המשתמשים, השרת מחזיר לכל משתמש רשימה מדורגת של המועמדים שמתאימים לו, עם ציון הדדי (0 עד 100), הסבר במילים וקבוצות מוצעות. הרשימה מתעדכנת בכל שינוי פרופיל, שלו או של אחרים.</p>
+
+<h3>ד. תרחיש שימוש מרכזי, שלב אחר שלב</h3>
+<p class="muted">נועה שמעה על RoomMatch מחברה ונכנסת בפעם הראשונה מהטלפון.</p>
+<ol>
+  <li>נועה נכנסת לאתר, רואה בעמוד הכניסה וההרשמה הסבר קצר, ונרשמת עם שם, אימייל וסיסמה.</li>
+  <li>היא מועברת אוטומטית ל<b>שאלון הפרופיל</b>. בשלב 1 ("עליי"): גיל, פקולטה, שנה ומשפט על עצמה.</li>
+  <li>בשלב 2 ("הדירה"): תקציב 1,400 עד 1,900 ₪, שכונות ד' ו-ו' הישנה, כניסה ב-1 באוקטובר, "מחפשים דירה עם שותפים", עוד 2 שותפים, שותפות בלבד.</li>
+  <li>בשלב 3 ("הרגלים"): עונה על 8 שאלות קצרות (ניקיון 4 מתוך 5, הולכת לישון מאוחר, מעט אורחים, לא מעשנת ועוד).</li>
+  <li>בשלב 4 ("מה חשוב לי"): לכל הרגל בוחרת לא חשוב, קצת, חשוב או חובה. את "לא מעשנים" היא מסמנת כחובה.</li>
+  <li>לוחצת <b>"שמירה וחיפוש התאמות"</b>. הדפדפן בודק שהכול מלא ותקין ושולח לשרת.</li>
+  <li>השרת שומר את הפרופיל, שולף את המועמדים מבסיס הנתונים, מסנן את מי שלא עומד בתנאים, מחשב ציון ומסביר כל התאמה.</li>
+  <li>נועה מגיעה ל<b>ההתאמות שלי</b>: 14 מועמדות. הראשונה היא מאיה, <b>81%, "התאמה גבוהה"</b>: "שתיכן לא מעשנות · שתיכן הולכות לישון מאוחר · אותה שכונה". שימו לב: "מאיה מארחת קצת יותר".</li>
+  <li>היא נכנסת ל<b>פרופיל של מאיה</b>, רואה את הפירוק המלא ולוחצת <b>"רוצה להכיר"</b>. בלשונית "קבוצות מוצעות" היא רואה גם שלישייה: נועה, מאיה ושירה, 74%.</li>
+  <li>למחרת מאיה לוחצת גם היא "רוצה להכיר". שתיהן רואות ב<b>התאמות הדדיות</b> את הטלפון זו של זו וקובעות לקפה.</li>
+</ol>
+
+<h3>ה. מהם הנתונים שהמשתמש יצטרך להזין כדי לקבל את השירות?</h3>
+<table>
+  <tr><th style="width:24%">שלב</th><th>שדות</th></tr>
+  <tr><td>הרשמה</td><td>שם פרטי, שם משפחה, אימייל, סיסמה, טלפון (נחשף רק בהתאמה הדדית)</td></tr>
+  <tr><td>שאלון: עליי</td><td>גיל, מגדר, פקולטה ושנת לימודים, "קצת עליי" (עד 300 תווים), תמונה (רשות)</td></tr>
+  <tr><td>שאלון: הדירה <span class="tag-core">מרכזי</span></td><td>תקציב מינימום ומקסימום (₪ לחודש), שכונות מועדפות (אחת או יותר), תאריך כניסה, סוג חיפוש (מחפשים דירה עם שותפים, או יש לי חדר פנוי), מספר שותפים רצוי, העדפת מגדר לשותפים</td></tr>
+  <tr><td>שאלון: הרגלים <span class="tag-core">מרכזי</span></td><td>8 הרגלים: ניקיון (1 עד 5), שעת שינה (מוקדם, רגיל, מאוחר), אורחים (1 עד 5), רעש ומוזיקה (1 עד 5), עישון (לא, רק בחוץ, כן), בעלי חיים (אין לי ולא רוצה, בסדר, יש לי), כשרות במטבח (כן, לא), שמירת שבת בדירה (כן, לא)</td></tr>
+  <tr><td>שאלון: מה חשוב לי <span class="tag-core">מרכזי</span></td><td>לכל הרגל: לא חשוב, קצת חשוב, חשוב או חובה</td></tr>
+  <tr><td>שימוש שוטף</td><td>"רוצה להכיר" או ביטול, השהיית פרופיל, חסימה ודיווח (סיבה והערה)</td></tr>
+</table>
+
+<!-- ===================== 3 ===================== -->
+<h2>3. אפיון עמודי האפליקציה <span class="pts">20 נק'</span></h2>
+<p>לאפליקציה 5 עמודים. אחרי ההתחברות מופיע בכל עמוד סרגל ניווט (עליון במחשב ותחתון בטלפון) עם "ההתאמות שלי", "התאמות הדדיות" (עם מונה), "הפרופיל שלי" והתנתקות.</p>
+<div class="flow">
+  <div class="st"><b>① כניסה והרשמה</b><span class="mono">/login</span></div><div class="ar">←</div>
+  <div class="st"><b>② שאלון פרופיל</b><span class="mono">/profile/edit</span></div><div class="ar">←</div>
+  <div class="st"><b>③ ההתאמות שלי</b><span class="mono">/matches</span></div><div class="ar">⇄</div>
+  <div class="st"><b>④ פרופיל מועמד</b><span class="mono">/users/:id</span></div><div class="ar">⇄</div>
+  <div class="st"><b>⑤ התאמות הדדיות</b><span class="mono">/mutual</span></div>
+</div>
+
+<div class="card avoid">
+  <h4>① עמוד כניסה והרשמה</h4>
+  <p><b>מטרה:</b> להסביר בקצרה למשתמש חדש מה הוא מקבל, ולאפשר כניסה מאובטחת למשתמש קיים.</p>
+  <p><b>רכיבים:</b> לוגו וכותרת, 3 נקודות שמסבירות מה האפליקציה עושה, דוגמה של כרטיס התאמה, לשוניות "כניסה" ו"הרשמה", טופס (אימייל וסיסמה, ובהרשמה גם שם, טלפון ואישור תנאי שימוש), כפתור ראשי, "שכחתי סיסמה", הודעות שגיאה ליד השדות.</p>
+  <p><b>פעולות:</b> הרשמה, כניסה, מעבר בין הלשוניות.</p>
+  <p><b>התנהגות אחרי הפעולה המרכזית:</b> אחרי הרשמה עוברים ישר לשאלון (שלב 1). אחרי כניסה, אם הפרופיל מלא עוברים להתאמות, ואם לא חוזרים לשלב שבו המשתמש עצר. בכישלון מוצגת הודעה כללית "אימייל או סיסמה שגויים" והסיסמה מתנקה. אחרי 5 ניסיונות כושלים יש המתנה של דקה.</p>
+</div>
+
+<div class="card avoid">
+  <h4>② שאלון פרופיל (יצירה ועריכה)</h4>
+  <p><b>מטרה:</b> לאסוף את כל המידע שהאלגוריתם צריך, בצורה קצרה מספיק כדי שאנשים באמת ישלימו אותו.</p>
+  <p><b>רכיבים:</b> פס התקדמות של 4 שלבים (עליי · הדירה · הרגלים · מה חשוב לי). שאלה אחת או שתיים בכל מסך, עם כפתורי בחירה גדולים וסליידרים. בורר טווח תקציב. רשימת שכונות עם תיבות סימון ומרחק הליכה לקמפוס. לכל הרגל בורר חשיבות של 4 כפתורים. תצוגה מקדימה של "כך יראו אותך אחרים". כפתורי "הקודם", "הבא" ו"שמירה וחיפוש התאמות".</p>
+  <p><b>פעולות:</b> מילוי, מעבר בין שלבים, חזרה לתיקון, שמירה. בעריכה יש גם "השהיית פרופיל" ("מצאתי דירה").</p>
+  <p><b>התנהגות אחרי הפעולה המרכזית (שמירה):</b> הכפתור עובר למצב "מחשב התאמות…". בהצלחה עוברים להתאמות עם הודעה "הפרופיל נשמר · נמצאו 14 התאמות". בשגיאה חוזרים לשלב של השדה הבעייתי, שמסומן באדום עם הסבר. הטיוטה נשמרת בכל מעבר שלב, כך שיציאה באמצע לא מוחקת כלום.</p>
+</div>
+
+<div class="card avoid">
+  <h4>③ ההתאמות שלי</h4>
+  <p><b>מטרה:</b> להציג את התוצר של השירות המרכזי: המועמדים המתאימים ביותר, מדורגים ומוסברים.</p>
+  <p><b>רכיבים:</b> לשוניות "שותפים" ו"קבוצות מוצעות". פאנל סינון (ציון מינימלי, שכונה, טווח תקציב, מיון לפי התאמה או לפי חדשים). כרטיסי מועמדים: אווטאר, שם פרטי, גיל, פקולטה, טבעת ציון עם מספר ומילה ("התאמה גבוהה"), 3 תגיות של נקודות התאמה, שורת "שימו לב", כפתורי "לפרופיל" ו"♡ רוצה להכיר". בלשונית הקבוצות יש כרטיס לכל שלישייה, עם הציון הקבוצתי, התקציב והשכונה המשותפים.</p>
+  <p><b>פעולות:</b> סינון ומיון, מעבר לפרופיל מועמד, "רוצה להכיר" ישירות מהכרטיס, "לא רלוונטי" (מסתיר את המועמד), טעינת עוד תוצאות.</p>
+  <p><b>התנהגות אחרי הפעולה המרכזית:</b> אחרי "רוצה להכיר" הכפתור הופך ל"✓ נשלח" (אפשר לבטל). אם הצד השני כבר לחץ, נפתח חלון "יש התאמה הדדית!" עם קישור לפרטי הקשר. שינוי סינון מרענן את הרשימה בלי לטעון את העמוד מחדש. אם אין תוצאות מוצג מצב ריק עם הצעה מוחשית להרחבת החיפוש (סעיף 4).</p>
+</div>
+
+<div class="card avoid">
+  <h4>④ פרופיל מועמד</h4>
+  <p><b>מטרה:</b> לאפשר החלטה מושכלת על מועמד אחד: מי הוא, ולמה הציון שלו הוא מה שהוא.</p>
+  <p><b>רכיבים:</b> תמונה או אווטאר, שם פרטי, גיל, פקולטה, "קצת עליי". תקציב, שכונות ומועד כניסה. טבעת ציון גדולה. טבלת פירוק: לכל הרגל התשובה שלי, התשובה של המועמד, פס התאמה וחשיבות. אזור "שימו לב". כפתור ראשי "♡ רוצה להכיר". תפריט "⋯" עם חסימה ודיווח. "חזרה להתאמות".</p>
+  <p><b>פעולות:</b> רוצה להכיר או ביטול, חסימה, דיווח, חזרה לרשימה.</p>
+  <p><b>התנהגות אחרי הפעולה המרכזית (רוצה להכיר):</b> הכפתור מתעדכן ל"ממתין לתשובה". בהתאמה הדדית הכפתור מתחלף בכרטיס ירוק עם הטלפון ושם המשפחה וכפתור "שליחת הודעה בוואטסאפ". אחרי חסימה יש אישור וחזרה לרשימה, והמועמד לא יופיע יותר (וגם לא יראה את המשתמש).</p>
+</div>
+
+<div class="card avoid">
+  <h4>⑤ התאמות הדדיות</h4>
+  <p><b>מטרה:</b> לרכז את כל בקשות ההיכרות: מה שלחתי, מה קיבלתי ומי מתאים הדדית, ולהעביר את הקשר אל מחוץ לאפליקציה.</p>
+  <p><b>רכיבים:</b> שלוש לשוניות: "התאמות הדדיות" (עם פרטי קשר), "רוצים להכיר אותי" (שם, ציון, כפתור "גם אני רוצה להכיר") ו"שלחתי" (עם אפשרות ביטול). מונה בסרגל הניווט.</p>
+  <p><b>פעולות:</b> החזרת עניין בלחיצה, ביטול, מעבר לפרופיל, העתקת טלפון או פתיחת וואטסאפ.</p>
+  <p><b>התנהגות אחרי הפעולה המרכזית ("גם אני רוצה להכיר"):</b> הכרטיס עובר מ"רוצים להכיר אותי" ל"התאמות הדדיות", ופרטי הקשר נחשפים לשני הצדדים. המונה בסרגל מתעדכן.</p>
+</div>
+
+<h3>טבלת קישורים בין העמודים</h3>
+<table>
+  <tr><th style="width:22%">מעמוד</th><th style="width:28%">לעמוד</th><th>דרך</th></tr>
+  <tr><td>① כניסה</td><td>② שאלון או ③ ההתאמות שלי</td><td>הרשמה או כניסה (לפי האם הפרופיל מלא)</td></tr>
+  <tr><td>② שאלון</td><td>③ ההתאמות שלי</td><td>"שמירה וחיפוש התאמות"</td></tr>
+  <tr><td>③ ההתאמות שלי</td><td>④ פרופיל מועמד, ② שאלון</td><td>לחיצה על כרטיס · "עריכת הפרופיל שלי"</td></tr>
+  <tr><td>④ פרופיל מועמד</td><td>③ או ⑤</td><td>"חזרה להתאמות" · אחרי התאמה הדדית: "לפרטי הקשר"</td></tr>
+  <tr><td>⑤ התאמות הדדיות</td><td>④ פרופיל מועמד</td><td>לחיצה על שם</td></tr>
+  <tr><td>כל עמוד אחרי התחברות</td><td>③, ⑤, ② או ①</td><td>סרגל ניווט · התנתקות</td></tr>
+</table>
+<p><b>הרשאות:</b> עמודים ② עד ⑤ רק למשתמש מחובר. עמודים ③ עד ⑤ רק למי שהשלים את השאלון (אחרת הפניה לשלב החסר). פרופיל של מועמד שחסם אותי, שהושהה או שלא עובר את הסינון לא נגיש. פרטי קשר מוחזרים מהשרת רק בהתאמה הדדית.</p>
+
+<!-- ===================== 4 ===================== -->
+<h2>4. אפיון תהליך עיבוד המידע <span class="pts">20 נק'</span></h2>
+<p><b>התהליך שנבחר:</b> שמירת פרופיל וחישוב רשימת ההתאמות. זה התהליך שמפעיל את השירות המרכזי ועובר בכל השכבות.</p>
+<table>
+  <tr><th style="width:15%">שלב</th><th>פירוט</th></tr>
+  <tr><td class="k">קלט המשתמש</td><td>תשובות השאלון: תקציב מינימום ומקסימום, שכונות, תאריך כניסה, סוג חיפוש, מספר שותפים, העדפת מגדר, 8 הרגלים (ערך לכל אחד) ורמת חשיבות לכל הרגל. בנוסף, סינונים בעמוד ההתאמות (ציון מינימלי, שכונה).<br>
+  <b>דוגמה, נועה:</b> 1,400 עד 1,900 ₪, ד' ו-ו' הישנה, 1.10, ניקיון 4 (חשוב), שינה מאוחר (חשוב), אורחים 2 (קצת), רעש 3 (קצת), עישון "לא" (חובה).</td></tr>
+  <tr><td class="k">צד הלקוח</td><td><b>בדיקות:</b> כל שדות החובה מלאים. תקציב בין 500 ל-6,000 והמינימום לא גבוה מהמקסימום. לפחות שכונה אחת. תאריך כניסה בעתיד ועד שנה קדימה. טלפון בפורמט ישראלי. לפחות 3 הרגלים עם חשיבות שאינה "לא חשוב", כדי שהציון יהיה משמעותי. "קצת עליי" עד 300 תווים.<br>
+  <b>פעולות בדפדפן:</b> שמירת טיוטה בכל מעבר שלב, השבתת "הבא" עד שהשלב תקין, הצגת מצב טעינה, שליחת <code>PUT /api/profile/me</code> ב-JSON ואחריה <code>GET /api/matches</code>, הצגת הכרטיסים והסינונים בלי טעינת עמוד מחדש.</td></tr>
+  <tr><td class="k">צד השרת</td><td>
+    <ol style="margin:0">
+      <li>אימות זהות והרשאה (Session). המשתמש מעדכן רק את הפרופיל של עצמו.</li>
+      <li>בדיקה חוזרת של כל הבדיקות, בלי להסתמך על הדפדפן. ניקוי טקסט חופשי (מניעת XSS).</li>
+      <li>שמירה של הפרופיל, ההרגלים והשכונות בטרנזקציה אחת, וסימון שהציונים של המשתמש צריכים חישוב מחדש.</li>
+      <li><b>סינון קשיח</b> (בשאילתה לבסיס הנתונים): פרופיל פעיל ומלא, טווחי תקציב חופפים, לפחות שכונה משותפת, הפרש של עד 45 יום בתאריכי הכניסה, העדפת מגדר שמתאימה לשני הכיוונים, ואין חסימה בין השניים.</li>
+      <li><b>סינון "חובה":</b> בכל הרגל שאחד מהשניים סימן "חובה", התשובות חייבות להתאים, אחרת המועמד יוצא.</li>
+      <li><b>ציון חד-כיווני:</b> לכל הרגל מחושב דמיון בין 0 ל-1. בסולם 1 עד 5 זה אחד פחות ההפרש חלקי 4. בשאלת בחירה זה 1 אם התשובות זהות ו-0 אחרת. הדמיון משוקלל לפי החשיבות שהמשתמש נתן: לא חשוב 0, קצת 1, חשוב 3.</li>
+      <li><b>ציון הדדי:</b> ממוצע גיאומטרי של שני הכיוונים, כפול 100. כך התאמה שטובה רק לצד אחד לא מקבלת ציון גבוה.</li>
+      <li><b>הסבר:</b> 3 ההרגלים שתרמו הכי הרבה הופכים למשפטי "שתיכן…" או "שניכם…", וההרגל החשוב עם הדמיון הנמוך ביותר הופך ל"שימו לב".</li>
+      <li><b>קבוצות:</b> מתוך 15 המועמדים המובילים נבדקים כל הזוגות. ציון הקבוצה הוא הציון הנמוך מבין שלושת הזוגות בשלישייה (כולם צריכים להתאים לכולם), בתנאי שיש תקציב ושכונה משותפים לשלושה. מוחזרות 3 הקבוצות הטובות ביותר.</li>
+      <li><b>תשובה:</b> רשימה ממוינת לפי ציון (רק מעל 40), 20 בכל עמוד, כולל סטטוס העניין מול כל מועמד. הציונים נשמרים בטבלת מטמון כדי לא לחשב שוב בכל כניסה.</li>
+    </ol></td></tr>
+  <tr><td class="k">בסיס הנתונים</td><td><b>כתיבה:</b> <code>profiles</code> (פרטים, תקציב, תאריך, סוג חיפוש, העדפת מגדר, פעיל, עודכן ב-), <code>profile_traits</code> (משתמש, הרגל, ערך, חשיבות), <code>profile_neighborhoods</code>, ועדכון <code>match_scores</code> (משתמש א', משתמש ב', ציון, הסבר, חושב ב-).<br>
+  <b>קריאה:</b> מועמדים שעוברים את הסינון הקשיח (שאילתה עם JOIN על שכונות ותנאי חפיפת תקציב), ההרגלים שלהם, רשימת החסימות, ורשומות <code>interests</code> כדי לסמן למי כבר נשלח עניין.</td></tr>
+  <tr><td class="k">פלט למשתמש</td><td>עמוד "ההתאמות שלי": הודעה "הפרופיל נשמר · נמצאו 14 התאמות", כרטיסים מדורגים עם טבעת ציון, מילת דירוג (80 ומעלה: גבוהה · 60 עד 79: טובה · 40 עד 59: חלקית), 3 נקודות התאמה ו"שימו לב". לשונית "קבוצות מוצעות" עם שלישיות. בשגיאה: הודעה ברורה ליד השדה הרלוונטי.</td></tr>
+</table>
+
+<div class="card avoid">
+  <h4>הנוסחה ודוגמה מספרית: נועה ומאיה</h4>
+  <div class="formula ltr">
+    score(A→B) = Σ weight<sub>A</sub>(t) · sim(t) / Σ weight<sub>A</sub>(t)<br>
+    match(A,B) = 100 · √( score(A→B) · score(B→A) )
+  </div>
+  <table>
+    <tr><th>הרגל</th><th>נועה</th><th>מאיה</th><th>דמיון</th><th>חשיבות לנועה</th><th>חשיבות למאיה</th></tr>
+    <tr><td>עישון</td><td>לא</td><td>לא</td><td>✓</td><td>חובה (סינון)</td><td>לא חשוב</td></tr>
+    <tr><td>ניקיון</td><td>4</td><td>5</td><td>0.75</td><td>חשוב (3)</td><td>חשוב (3)</td></tr>
+    <tr><td>שעת שינה</td><td>מאוחר</td><td>מאוחר</td><td>1</td><td>חשוב (3)</td><td>קצת (1)</td></tr>
+    <tr><td>אורחים</td><td>2</td><td>3</td><td>0.75</td><td>קצת (1)</td><td>חשוב (3)</td></tr>
+    <tr><td>רעש</td><td>3</td><td>4</td><td>0.75</td><td>קצת (1)</td><td>לא חשוב (0)</td></tr>
+  </table>
+  <div class="formula ltr">
+    Noa→Maya = (3·0.75 + 3·1 + 1·0.75 + 1·0.75) / 8 = 6.75 / 8 = 0.84<br>
+    Maya→Noa = (3·0.75 + 1·1 + 3·0.75) / 7 = 5.5 / 7 = 0.79<br>
+    match = 100 · √(0.84 · 0.79) ≈ 81
+  </div>
+  <p><b>ציון הדדי: 81%, "התאמה גבוהה".</b> ההסבר: "שתיכן לא מעשנות · שתיכן הולכות לישון מאוחר · שתיכן מסודרות". שימו לב: "אורחים: מאיה מארחת קצת יותר". דן, שמעשן, יצא כבר בשלב הסינון בגלל ה"חובה" של נועה, גם אם שאר ההרגלים שלו זהים לשלה.</p>
+  <p style="margin:0"><b>קבוצה:</b> נועה ומאיה 81, נועה ושירה 77, מאיה ושירה 74, ולכן הציון הקבוצתי הוא 74%. תקציב משותף 1,500 עד 1,800 ₪, שכונה משותפת ד'.</p>
+</div>
+
+<h3>מצבים שבהם התהליך אינו מתנהל כמתוכנן</h3>
+<table>
+  <tr><th style="width:17%">מצב</th><th style="width:30%">דוגמה</th><th>איך האפליקציה מגיבה</th></tr>
+  <tr><td class="k">1. נתונים לא תקינים</td><td>תקציב מינימום 2,000 ומקסימום 1,500. אף שכונה לא נבחרה. תאריך כניסה בעבר. כל ההרגלים סומנו "לא חשוב".</td>
+      <td><b>בלקוח:</b> השדה מסומן באדום עם הסבר ("המינימום גבוה מהמקסימום") ו"הבא" מושבת. כשהכול "לא חשוב" מוצגת ההודעה "סמנו לפחות 3 דברים שחשובים לכם, אחרת לא נוכל לחשב התאמה" (זה גם מונע חלוקה באפס בנוסחה). <b>בשרת</b> (אם הבדיקה בלקוח נעקפה): <code>400</code> עם שגיאה לכל שדה, דבר לא נשמר, והלקוח מחזיר את המשתמש לשלב הרלוונטי בלי לאבד נתונים.</td></tr>
+  <tr><td class="k">2. החיפוש לא מחזיר תוצאות</td><td>נועה בחרה רק את העיר העתיקה ותקציב עד 1,000 ₪, ואין אף מועמד שעובר את הסינון.</td>
+      <td>זו לא תקלה, ולכן מוצג מצב ריק שעוזר להמשיך. השרת מריץ שוב את הסינון עם הקלה אחת בכל פעם ומחזיר הצעות מוחשיות: "הוספת שכונה ד' תוסיף 11 מועמדים", "הגדלת התקציב ב-200 ₪ תוסיף 6". כל הצעה היא כפתור שמעדכן את הפרופיל בלחיצה.</td></tr>
+  <tr><td class="k">3. ניסיון לפעולה לא מותרת</td><td>משתמש משנה את המזהה בכתובת כדי לראות פרופיל של מי שחסם אותו, או מנסה לקבל טלפון בלי התאמה הדדית דרך קריאה ישירה לשרת.</td>
+      <td>השרת בודק בכל בקשה: חסימות, השהיה, סינון והתאמה הדדית. לפרופיל חסום מוחזר <code>404</code> (כדי לא לחשוף שהחסימה קיימת), ולפרטי קשר בלי התאמה <code>403</code>. שדות הטלפון ושם המשפחה בכלל לא נשלחים מהשרת לפני התאמה הדדית.</td></tr>
+  <tr><td class="k">4. פרופיל לא שלם</td><td>משתמש עזב את השאלון בשלב 2 ונכנס ישירות לכתובת <code>/matches</code>.</td>
+      <td>השרת מחזיר <code>409</code> עם השלב החסר. הלקוח מפנה לשאלון בשלב הנכון עם ההודעה "עוד 2 שלבים ונוכל להראות לך התאמות". הטיוטה שנשמרה נטענת.</td></tr>
+  <tr><td class="k">5. מידע לא עדכני</td><td>מאיה כבר מצאה דירה, או לא נכנסה 60 יום, ונועה שלחה לה עניין.</td>
+      <td>פרופיל מושהה, או כזה שלא עודכן 60 יום, לא מופיע בתוצאות. עניין שנשלח לפרופיל מושהה מוצג כ"לא זמין כרגע". מי שלא נכנס 45 יום מקבל בכניסה הבאה את השאלה "עדיין בחיפוש?" לפני שהפרופיל חוזר להופיע.</td></tr>
+  <tr><td class="k">6. ניצול לרעה או תקלה</td><td>משתמש שולח "רוצה להכיר" ל-200 אנשים בדקה, או שהשרת לא עונה.</td>
+      <td>מגבלה של 30 בקשות היכרות ביום, עם הודעה מתאימה. דיווחים חוזרים על אותו פרופיל מעבירים אותו לבדיקה. בתקלת שרת או ניתוק (<code>500</code>, או אין תשובה תוך 10 שניות) מוצגת ההודעה "השמירה לא הושלמה, הנתונים לא אבדו" וכפתור "לנסות שוב". הטיוטה נשמרת.</td></tr>
+</table>
+
+<h3>ציר העברת המידע</h3>
+<div class="flow avoid">
+  <div class="st"><b>משתמש</b>ממלא שאלון ולוחץ "שמירה"</div><div class="ar">←</div>
+  <div class="st"><b>לקוח</b>בדיקות, טיוטה, שליחת JSON</div><div class="ar">←</div>
+  <div class="st"><b>שרת</b>הרשאה, אימות, שמירה</div><div class="ar">←</div>
+  <div class="st"><b>בסיס נתונים</b>שאילתת מועמדים מסוננת</div><div class="ar">←</div>
+  <div class="st"><b>שרת</b>"חובה", ציון הדדי, הסבר, קבוצות</div><div class="ar">←</div>
+  <div class="st"><b>לקוח</b>כרטיסים מדורגים ומוסברים</div>
+</div>
+
+<!-- ===================== 5 ===================== -->
+<h2>5. אפיון ממשק המשתמש (UI) <span class="pts">20 נק'</span></h2>
+
+<h3>א. ערכים שהאפליקציה מבקשת לשדר</h3>
+<div class="grid3">
+  <div class="card"><h4>אמינות וביטחון</h4>משתפים כאן מידע אישי עם זרים, ולכן העיצוב צריך להרגיש רציני ומוגן: פרטיות כברירת מחדל, והסבר ברור מתי ולמי נחשף מה.</div>
+  <div class="card"><h4>חום ואנושיות</h4>זו לא טבלת נתונים אלא היכרות בין אנשים: שפה אישית ("שתיכן…"), אווטארים, צבע הדגשה חם ופינות מעוגלות.</div>
+  <div class="card"><h4>שקיפות ופשטות</h4>כל ציון מוסבר. שאלה אחת בכל מסך בשאלון. פעולה ראשית אחת בכל עמוד ("רוצה להכיר").</div>
+</div>
+
+<h3>ב. השפה העיצובית</h3>
+<h4 style="color:var(--ink)">צבעים</h4>
+<div class="swatches">
+  <div class="sw"><div class="c" style="background:#4338CA"></div><div class="t"><b>Indigo ראשי <span class="ltr">#4338CA</span></b>כותרות, ניווט, כפתורים ראשיים. כחול-סגול משדר אמון ויציבות.</div></div>
+  <div class="sw"><div class="c" style="background:#F97316"></div><div class="t"><b>Coral הדגשה <span class="ltr">#F97316</span></b>"♡ רוצה להכיר" והתאמה הדדית. צבע חם שמושך לפעולה.</div></div>
+  <div class="sw"><div class="c" style="background:#15803D"></div><div class="t"><b>ירוק <span class="ltr">#15803D</span></b>התאמה גבוהה (ציון 80 ומעלה) ואישורים.</div></div>
+  <div class="sw"><div class="c" style="background:#B45309"></div><div class="t"><b>ענבר <span class="ltr">#B45309</span></b>"שימו לב": ציון בינוני ונקודות חיכוך, תמיד עם אייקון ⚠ ומילים.</div></div>
+  <div class="sw"><div class="c" style="background:#B91C1C"></div><div class="t"><b>אדום <span class="ltr">#B91C1C</span></b>שגיאות בטפסים בלבד, לא לציון.</div></div>
+  <div class="sw"><div class="c" style="background:#0F172A"></div><div class="t"><b>טקסט <span class="ltr">#0F172A</span></b>ניגודיות של 17:1 על לבן.</div></div>
+  <div class="sw"><div class="c" style="background:#F8FAFC"></div><div class="t"><b>רקע <span class="ltr">#F8FAFC</span></b>מבליט את הכרטיסים הלבנים.</div></div>
+  <div class="sw"><div class="c" style="background:#EEF2FF"></div><div class="t"><b>Indigo בהיר <span class="ltr">#EEF2FF</span></b>בחירה פעילה בשאלון והודעות מידע.</div></div>
+</div>
+
+<div class="grid2">
+  <div class="card avoid">
+    <h4>טיפוגרפיה</h4>
+    <p><b>Heebo</b> לכותרות, שמות וציונים: גופן עברי גיאומטרי וברור, במשקל 800 לציון שבטבעת.</p>
+    <p><b>Assistant</b> לטקסט רץ, שאלות וטפסים: עגול ונעים, קריא גם בגדלים קטנים בטלפון.</p>
+    <p style="margin:0" class="muted">גוף 16px (מונע הגדלה אוטומטית בטפסים ב-iOS), כותרות 24 עד 28px, ציון בטבעת 22px.</p>
+  </div>
+  <div class="card avoid">
+    <h4>רכיבים ואמצעים גרפיים</h4>
+    <ul style="margin:0">
+      <li><b>כרטיסי מועמד</b> לבנים, פינות 16px וצל עדין.</li>
+      <li><b>טבעת ציון:</b> עיגול שמתמלא לפי האחוז, עם המספר והמילה בפנים.</li>
+      <li><b>תגיות</b> לנקודות ההתאמה ("🚭 שניכם לא מעשנים"), לסריקה מהירה.</li>
+      <li><b>פסי התאמה</b> בטבלת הפירוק בפרופיל.</li>
+      <li><b>כפתורי בחירה גדולים</b> בשאלון במקום רשימות נפתחות.</li>
+      <li><b>אייקונים</b> קוויים אחידים (Lucide), ואווטארים עם ראשי תיבות כשאין תמונה.</li>
+    </ul>
+  </div>
+</div>
+<div class="callout"><b>איך זה תומך בערכים:</b> ה-Indigo, המנעול ליד כל מידע פרטי והמשפט "הטלפון שלך ייחשף רק בהתאמה הדדית" משרתים <b>אמינות</b>. ה-Coral, האווטארים והפנייה בגוף שני משרתים <b>חום</b>. טבעת ציון עם מילה, תגיות מוסברות ושאלה אחת למסך משרתים <b>שקיפות ופשטות</b>.
+<b>נגישות:</b> ניגודיות AA לפחות. צבע אף פעם לא לבד, תמיד מספר, מילה ואייקון. אזורי לחיצה של 44px ותמיכה מלאה במקלדת.</div>
+
+<h3>ג. שרטוטי מסך בסיסיים (Wireframes)</h3>
+<p class="muted">שרטוטים בגווני אפור: מבנה ומיקום רכיבים בלבד. המספרים <i class="ann">1</i> מוסברים במקרא מתחת לכל שרטוט.</p>
+
+<!-- wireframe 1 -->
+<div class="avoid">
+<div class="wf-title">שרטוט 1: ההתאמות שלי (מחשב), העמוד שבו מתבצע השירות המרכזי</div>
+<div class="wf">
+  <div class="url"><span class="dots">○○○</span><span class="addr">roommatch.app/matches</span></div>
+  <div class="bar"><b>RoomMatch</b><span><b>ההתאמות שלי</b> · התאמות הדדיות (2) · הפרופיל שלי ⌄</span></div>
+  <div class="body">
+    <div class="row" style="justify-content:space-between;margin-bottom:6px">
+      <b style="font-size:10pt">נמצאו 14 התאמות בשבילך</b>
+      <span><i class="ann">1</i> <span class="wbtn">שותפים</span> <span class="wbtn o">קבוצות מוצעות (3)</span></span>
+    </div>
+    <div class="row" style="align-items:flex-start">
+      <div class="box" style="width:24%">
+        <b>סינון</b> <i class="ann">2</i><br>
+        ציון מינימלי<div class="bar-m" style="margin:3px 0 6px"><i style="width:45%"></i></div>
+        שכונה<br>☑ ד' &nbsp;☑ ו' הישנה<br>
+        <div style="margin-top:5px">מיון</div>
+        <div class="solid" style="padding:1px 6px">לפי התאמה ⌄</div>
+      </div>
+      <div class="col">
+        <div class="solid" style="margin-bottom:5px">
+          <div class="row">
+            <div class="av">מ</div>
+            <div class="col"><b>מאיה, 22</b> · מדעי המחשב, שנה ב'<br>
+              <span class="wchip">🚭 שתיכן לא מעשנות</span><span class="wchip">🌙 הולכות לישון מאוחר</span><span class="wchip">📍 שכונה ד'</span><br>
+              <span style="font-size:7.8pt">⚠ שימו לב: מאיה מארחת קצת יותר</span></div>
+            <i class="ann">3</i><div class="ring">81</div>
+          </div>
+          <div class="row" style="justify-content:flex-end;margin-top:3px">
+            <span class="muted" style="font-size:7.8pt">· לא רלוונטי</span><i class="ann">4</i><span class="wbtn">♡ רוצה להכיר</span><span class="wbtn o">לפרופיל</span>
+          </div>
+        </div>
+        <div class="solid" style="margin-bottom:5px">
+          <div class="row"><div class="av">ש</div>
+            <div class="col"><b>שירה, 23</b> · ביולוגיה, שנה ג'<br><span class="wchip">🧹 מסודרות</span><span class="wchip">🔇 אוהבות שקט</span><span class="wchip">💰 תקציב דומה</span></div>
+            <div class="ring">77</div></div>
+        </div>
+        <div class="solid">
+          <div class="row"><div class="av">ל</div>
+            <div class="col"><b>ליה, 21</b> · כלכלה, שנה א'<br><span class="wchip">🌙 שעות שינה</span><span class="wchip">📍 ו' הישנה</span></div>
+            <div class="ring">66</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="notes">
+  <div><i class="ann">1</i> לשוניות: שותפים בודדים או קבוצות מוצעות.</div>
+  <div><i class="ann">3</i> טבעת ציון, תגיות ו"שימו לב": ההסבר נמצא על הכרטיס עצמו.</div>
+  <div><i class="ann">2</i> פאנל סינון ומיון, משנה את הרשימה מיד.</div>
+  <div><i class="ann">4</i> הפעולה הראשית "רוצה להכיר" (Coral), אפשר גם בלי להיכנס לפרופיל.</div>
+</div>
+</div>
+
+<!-- wireframe 2 -->
+<div class="avoid">
+<div class="wf-title">שרטוט 2: פרופיל מועמד (מחשב)</div>
+<div class="wf">
+  <div class="url"><span class="dots">○○○</span><span class="addr">roommatch.app/users/482</span></div>
+  <div class="bar"><b>RoomMatch</b><span>חזרה להתאמות →</span></div>
+  <div class="body">
+    <div class="row" style="align-items:flex-start">
+      <div class="av" style="width:44px;height:44px;font-size:13pt">מ</div>
+      <div class="col"><b style="font-size:10pt">מאיה, 22</b> · מדעי המחשב, שנה ב' <i class="ann">1</i><br>
+        <i>"אוהבת לבשל, עובדת במשמרות ערב, מחפשת דירה רגועה"</i><br>
+        💰 1,500 עד 2,000 ₪ · 📍 ד', רמות · 📅 כניסה 15.10</div>
+      <div style="text-align:center"><div class="ring big">81%</div><span style="font-size:7.8pt">התאמה גבוהה</span> <i class="ann">2</i></div>
+    </div>
+    <div class="solid" style="margin-top:6px">
+      <b>למה 81%?</b> <i class="ann">3</i>
+      <table>
+        <tr><th>הרגל</th><th>אני</th><th>מאיה</th><th style="width:30%">התאמה</th><th>חשוב לי</th></tr>
+        <tr><td>עישון</td><td>לא</td><td>לא</td><td>✓ (חובה)</td><td>חובה</td></tr>
+        <tr><td>ניקיון</td><td>4</td><td>5</td><td><div class="bar-m"><i style="width:75%"></i></div></td><td>חשוב</td></tr>
+        <tr><td>שעת שינה</td><td>מאוחר</td><td>מאוחר</td><td><div class="bar-m"><i style="width:100%"></i></div></td><td>חשוב</td></tr>
+        <tr><td>⚠ אורחים</td><td>2</td><td>3</td><td><div class="bar-m"><i style="width:75%"></i></div></td><td>קצת</td></tr>
+      </table>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:6px">
+      <span><span class="wbtn">♡ רוצה להכיר</span> <i class="ann">4</i> <span style="font-size:7.8pt">🔒 הטלפון של שתיכן ייחשף רק אם שתיכן תרצו להכיר</span></span>
+      <span class="wbtn o">⋯ חסימה / דיווח</span>
+    </div>
+  </div>
+</div>
+<div class="notes">
+  <div><i class="ann">1</i> פרטים בסיסיים בלבד, בלי שם משפחה וטלפון.</div>
+  <div><i class="ann">3</i> טבלת פירוק: שקיפות מלאה לגבי מקור הציון.</div>
+  <div><i class="ann">2</i> טבעת ציון גדולה עם מילת דירוג.</div>
+  <div><i class="ann">4</i> פעולה ראשית, ולידה הסבר על הפרטיות.</div>
+</div>
+</div>
+
+<!-- wireframe 3 -->
+<div class="avoid">
+<div class="wf-title">שרטוט 3: שאלון פרופיל, שלב 3 (מחשב)</div>
+<div class="wf">
+  <div class="url"><span class="dots">○○○</span><span class="addr">roommatch.app/profile/edit?step=3</span></div>
+  <div class="bar"><b>RoomMatch</b><span>שמירה ויציאה</span></div>
+  <div class="body">
+    <div class="row" style="justify-content:center;margin-bottom:8px">
+      <i class="ann">1</i>
+      <span class="wbtn o">✓ עליי</span><span class="wbtn o">✓ הדירה</span><span class="wbtn">הרגלים</span><span class="wbtn o" style="border-style:dashed">מה חשוב לי</span>
+    </div>
+    <div style="text-align:center"><b style="font-size:10pt">כמה הבית שלך מסודר בדרך כלל?</b> <span class="muted" style="font-size:7.8pt">(שאלה 1 מתוך 8)</span></div>
+    <div class="row" style="margin:6px 40px">
+      <i class="ann">2</i>
+      <div class="opt">1<br><span style="font-size:7.3pt">בלגן</span></div><div class="opt">2</div><div class="opt">3<br><span style="font-size:7.3pt">ממוצע</span></div><div class="opt on">4</div><div class="opt">5<br><span style="font-size:7.3pt">מבריק</span></div>
+    </div>
+    <div style="text-align:center;margin-top:6px">כמה חשוב לך שהשותפים יהיו דומים לך בזה? <i class="ann">3</i></div>
+    <div class="row" style="margin:5px 40px">
+      <div class="opt">לא חשוב</div><div class="opt">קצת</div><div class="opt on">חשוב</div><div class="opt">🔒 חובה</div>
+    </div>
+    <div class="box" style="margin:6px 40px;text-align:center">👁 כך יראו אותך: "🧹 מסודר (4/5)" <i class="ann">4</i></div>
+    <div class="row" style="justify-content:space-between;margin-top:4px">
+      <span class="wbtn o">→ הקודם</span><span class="muted" style="font-size:7.8pt">הטיוטה נשמרת אוטומטית</span><span class="wbtn">הבא ←</span>
+    </div>
+  </div>
+</div>
+<div class="notes">
+  <div><i class="ann">1</i> פס התקדמות של 4 שלבים. שלבים שהושלמו מסומנים ✓.</div>
+  <div><i class="ann">3</i> בורר חשיבות לכל הרגל. "חובה" הוא תנאי סינון.</div>
+  <div><i class="ann">2</i> שאלה אחת בכל מסך, כפתורי בחירה גדולים.</div>
+  <div><i class="ann">4</i> תצוגה מקדימה של מה שאחרים יראו.</div>
+</div>
+</div>
+
+<!-- wireframe 4 -->
+<div class="avoid">
+<div class="wf-title">שרטוט 4: בטלפון. ההתאמות שלי · פרופיל מועמד · התאמות הדדיות</div>
+<div class="row" style="justify-content:space-between;align-items:stretch">
+  <div class="phone">
+    <div class="pbody">
+      <div class="row" style="justify-content:space-between"><b>14 התאמות</b><span>⚙ סינון</span></div>
+      <div class="row" style="margin:4px 0"><span class="opt on">שותפים</span><span class="opt">קבוצות</span></div>
+      <div class="solid" style="margin-bottom:4px">
+        <div class="row"><div class="av">מ</div><div class="col"><b>מאיה, 22</b><br>מדמ"ח · ד'</div><div class="ring">81</div></div>
+        <span class="wchip">🚭 לא מעשנות</span><span class="wchip">🌙 מאוחר</span>
+        <div class="wbtn" style="display:block;text-align:center;margin-top:3px">♡ רוצה להכיר</div>
+      </div>
+      <div class="solid">
+        <div class="row"><div class="av">ש</div><div class="col"><b>שירה, 23</b><br>ביולוגיה · ד'</div><div class="ring">77</div></div>
+      </div>
+    </div>
+    <div class="tabbar"><span>🔍 התאמות</span><span>♡ הדדיות (2)</span><span>👤 פרופיל</span></div>
+  </div>
+  <div class="phone">
+    <div class="pbody">
+      <div class="row" style="justify-content:space-between"><span>→</span><b>מאיה, 22</b><span>⋯</span></div>
+      <div style="display:flex;justify-content:center;margin:5px 0"><div class="ring big">81%</div></div>
+      <div style="text-align:center;font-size:7.3pt">התאמה גבוהה</div>
+      <div class="box" style="margin:4px 0"><i>"אוהבת לבשל, עובדת במשמרות ערב..."</i><br>💰 1,500 עד 2,000 · 📍 ד', רמות</div>
+      <b>למה 81%?</b>
+      <div>ניקיון<div class="bar-m"><i style="width:75%"></i></div></div>
+      <div>שינה<div class="bar-m"><i style="width:100%"></i></div></div>
+      <div>⚠ אורחים<div class="bar-m"><i style="width:75%"></i></div></div>
+      <div class="wbtn" style="display:block;text-align:center;margin-top:5px">♡ רוצה להכיר</div>
+      <div style="text-align:center;font-size:7pt">🔒 הטלפון ייחשף רק בהתאמה הדדית</div>
+    </div>
+  </div>
+  <div class="phone">
+    <div class="pbody">
+      <b>התאמות הדדיות</b>
+      <div class="row" style="margin:4px 0;gap:3px"><span class="opt on">הדדיות</span><span class="opt">רוצים להכיר (3)</span><span class="opt">שלחתי</span></div>
+      <div class="solid" style="margin-bottom:4px">
+        🎉 <b>מאיה כהן</b> · 81%<br>📞 <span class="ltr">050-0000000</span>
+        <div class="row" style="margin-top:3px"><span class="wbtn" style="flex:1;text-align:center">וואטסאפ</span><span class="wbtn o" style="flex:1;text-align:center">העתקה</span></div>
+      </div>
+      <div class="solid">🎉 <b>שירה לוי</b> · 77%<br>📞 <span class="ltr">052-0000000</span></div>
+    </div>
+    <div class="tabbar"><span>🔍 התאמות</span><span><b>♡ הדדיות (2)</b></span><span>👤 פרופיל</span></div>
+  </div>
+</div>
+</div>
+
+<h3>ד. התאמה למחשב ולטלפון נייד</h3>
+<ul>
+  <li><b>Mobile-first ורספונסיבי:</b> רוב המשתמשים (סטודנטים) יגיעו מהטלפון, ולכן העיצוב נבנה קודם לטלפון ומתרחב למחשב בעזרת CSS Grid, Flexbox ו-media queries. נקודות שבירה: 768px ו-1024px.</li>
+  <li><b>ההתאמות שלי:</b> במחשב פאנל סינון קבוע בצד ורשימת כרטיסים רחבה עם כל התגיות. בטלפון עמודה אחת, הסינון נפתח כמגירה מלמטה, ובכל כרטיס רק 2 תגיות.</li>
+  <li><b>פרופיל מועמד:</b> במחשב טבלת פירוק מלאה. בטלפון פסי התאמה מקוצרים, וכפתור "רוצה להכיר" נצמד לתחתית המסך.</li>
+  <li><b>שאלון:</b> בשני המכשירים שאלה אחת למסך. בטלפון כפתורי הבחירה מסודרים אנכית ותופסים את כל הרוחב, ושדות המספרים פותחים מקלדת מספרית בעזרת התכונה inputmode.</li>
+  <li><b>ניווט:</b> במחשב סרגל עליון. בטלפון סרגל תחתון בהישג האגודל, עם מונה ההתאמות ההדדיות.</li>
+  <li><b>מגע ומקלדת:</b> אזורי לחיצה של 44 על 44 פיקסלים לפחות. במחשב ניווט מלא במקלדת: Tab ו-Enter, וחיצים בין התשובות בשאלון.</li>
+</ul>
+
+<!-- ===================== 6 ===================== -->
+<h2>6. שימוש בכלי AI ותהליך קבלת החלטות <span class="pts">10 נק'</span></h2>
+<p><b>הכלי ששימש:</b> Claude (של Anthropic). השתמשנו בו לסיעור מוחות על רעיונות, לבדיקת אפליקציות קיימות, להצגת חלופות עם יתרונות וחסרונות, לאיתור מקרי קצה ולניסוח. את ההחלטות קיבלנו בעצמנו לפי הקריטריונים שמפורטים כאן, ואת הנוסחה בדקנו ידנית על הדוגמה מסעיף 4.</p>
+
+<div class="card avoid">
+  <h4>החלטה 1: בחירת הרעיון, והחלפת כיוון באמצע הדרך</h4>
+  <p><b>ההתלבטות:</b> הרעיון הראשון שלנו היה אפליקציה לחלוקת הוצאות בין שותפים, וכבר כתבנו לו טיוטת אפיון מלאה. כשבדקנו (בעזרת ה-AI) מה קיים בשוק, גילינו שהתחום מלא באפליקציות מוכרות כמו Splitwise ו-Tricount, כך שהערך שלנו היה קטן.</p>
+  <p><b>חלופות שנשקלו</b> (חלקן הוצעו על ידי ה-AI): להמשיך עם חלוקת ההוצאות, מערכת שעות לסטודנטים, מנהל טורנירים למשחקים, התאמת שותפים לדירה.</p>
+  <p style="margin:0"><b>ההחלטה הסופית: התאמת שותפים.</b> בעולם יש פלטפורמות כאלה (SpareRoom, Roomster, Badi), אבל בישראל החיפוש קורה בעיקר בקבוצות פייסבוק וביד2, בלי התאמה לפי אופי. כך קיבלנו בעיה אמיתית שאנחנו מכירים, בידול ברור (קהל מקומי, ציון מוסבר, קבוצות), ואלגוריתם שמתאים לדרישה ל"עיבוד משמעותי בשרת".</p>
+</div>
+
+<div class="card avoid">
+  <h4>החלטה 2: איך מחשבים את ציון ההתאמה (תהליך השירות)</h4>
+  <p><b>ההתלבטות:</b> הציון הוא הלב של האפליקציה. הוא צריך להיות הוגן, להתחשב במה שחשוב לכל אחד, ולהיות ניתן להסבר.</p>
+  <p><b>חלופות שנשקלו:</b></p>
+  <ul>
+    <li><b>ספירת תשובות זהות:</b> פשוט, אבל מתייחס לעישון ולמוזיקה באותה מידה, ו"4 מול 5" נחשב אי-התאמה מלאה.</li>
+    <li><b>למידת מכונה</b> (הוצעה על ידי ה-AI): דורשת נתונים על שותפויות שהצליחו, שאין לנו, וקשה להסביר את התוצאה למשתמש.</li>
+    <li><b>ממוצע משוקלל לפי חשיבות וסינון "חובה":</b> כל משתמש קובע מה חשוב לו, ו"חובה" פוסל מראש.</li>
+  </ul>
+  <p style="margin:0"><b>ההחלטה הסופית: ממוצע משוקלל, עם "חובה" כסינון.</b> התלבטות נוספת הייתה איך לשלב את שני הכיוונים (מה שחשוב לי מול מה שחשוב לה). ה-AI הציג דוגמה: אם אני מתאים לה ב-100% והיא לי ב-20%, ממוצע רגיל נותן 60, ציון "סביר" להתאמה שבפועל לא תעבוד, ואילו ממוצע גיאומטרי נותן 45. לכן בחרנו בממוצע גיאומטרי. לקבוצות בחרנו בציון של הזוג החלש ביותר, כי שותפות של שלושה נכשלת בגלל הזוג שלא מסתדר.</p>
+</div>
+
+<div class="card avoid">
+  <h4>החלטה 3: איך נוצר קשר בין משתמשים</h4>
+  <p><b>ההתלבטות:</b> מתי ואיך לחשוף פרטי קשר בין זרים, בלי לפגוע בפרטיות ובלי לסבך את הפיתוח.</p>
+  <p><b>חלופות:</b> (1) טלפון גלוי בכל פרופיל: הכי פשוט, אבל מזמין הטרדות. (2) צ'אט מלא בתוך האפליקציה: הכי נוח, אבל מורכב מאוד לפיתוח (זמן אמת, ניטור). (3) עניין הדדי: פרטי הקשר נחשפים רק כששני הצדדים בחרו זה בזה.</p>
+  <p style="margin:0"><b>ההחלטה הסופית: עניין הדדי.</b> הוא שומר על הפרטיות, פשוט לפיתוח (טבלה אחת ובדיקה בשרת), ונותן לעמוד ⑤ תפקיד ברור. צ'אט נשאר רעיון להמשך.</p>
+</div>
+
+<!-- ===================== APPENDIX ===================== -->
+<h2>נספח: מודל נתונים וממשק שרת ראשוני <span class="pts">בסיס לחלקים הבאים</span></h2>
+<p><b>טכנולוגיות מתוכננות:</b> צד לקוח HTML, CSS ו-JavaScript (אולי React בהמשך). צד שרת Node.js עם Express. בסיס נתונים יחסי (MySQL או PostgreSQL), שמתאים לקשרים בין משתמשים, לשאילתות סינון עם JOIN ולטרנזקציות. זו טיוטה: הבחירה הסופית תותאם לטכנולוגיות שיילמדו בקורס, וכל שינוי יוסבר בהמשך.</p>
+
+<h3>טבלאות בבסיס הנתונים</h3>
+<table>
+  <tr><th style="width:22%">טבלה</th><th>שדות עיקריים</th><th style="width:26%">הערות</th></tr>
+  <tr><td><code>users</code></td><td class="ltr" style="text-align:left">id, email (unique), password_hash, first_name, last_name, phone, created_at, last_login</td><td>סיסמה מוצפנת (bcrypt). טלפון ושם משפחה נחשפים רק בהתאמה הדדית</td></tr>
+  <tr><td><code>profiles</code></td><td class="ltr" style="text-align:left">user_id, age, gender, faculty, year, about, photo_url, budget_min, budget_max, move_in_date, search_type, roommates_wanted, gender_pref, is_active, completed_step, updated_at</td><td>קשר אחד-לאחד עם <code>users</code></td></tr>
+  <tr><td><code>traits</code></td><td class="ltr" style="text-align:left">id, name, kind (scale / choice), options</td><td>8 ההרגלים. אפשר להוסיף הרגל בלי לשנות קוד</td></tr>
+  <tr><td><code>profile_traits</code></td><td class="ltr" style="text-align:left">user_id, trait_id, value, importance (0 / 1 / 3 / must)</td><td>מפתח מורכב</td></tr>
+  <tr><td><code>neighborhoods</code><br><code>profile_neighborhoods</code></td><td class="ltr" style="text-align:left">id, name, walk_minutes<br>user_id, neighborhood_id</td><td>קשר רבים-לרבים</td></tr>
+  <tr><td><code>interests</code></td><td class="ltr" style="text-align:left">from_user, to_user, created_at</td><td>התאמה הדדית: קיימות שתי שורות הפוכות</td></tr>
+  <tr><td><code>blocks</code><br><code>reports</code></td><td class="ltr" style="text-align:left">blocker, blocked<br>reporter, reported, reason, note, created_at</td><td>נבדקות בכל שאילתת מועמדים</td></tr>
+  <tr><td><code>match_scores</code></td><td class="ltr" style="text-align:left">user_a, user_b, score, reasons (JSON), computed_at</td><td>מטמון. מחושב מחדש כשאחד הצדדים מעדכן פרופיל</td></tr>
+</table>
+
+<h3>נקודות קצה עיקריות (API)</h3>
+<table>
+  <tr><th style="width:44%">בקשה</th><th>תיאור</th></tr>
+  <tr><td class="ltr" style="text-align:left"><code>POST /api/auth/register</code> · <code>/login</code> · <code>/logout</code></td><td>הרשמה, כניסה ויציאה</td></tr>
+  <tr><td class="ltr" style="text-align:left"><code>GET/PUT /api/profile/me</code></td><td>קריאה ושמירה של הפרופיל (כולל טיוטה לפי שלב והשהיה)</td></tr>
+  <tr><td class="ltr" style="text-align:left"><code>GET /api/matches?minScore=&amp;hood=&amp;page=</code></td><td>התהליך המרכזי: רשימת התאמות מדורגת ומוסברת</td></tr>
+  <tr><td class="ltr" style="text-align:left"><code>GET /api/matches/groups</code></td><td>3 הקבוצות המוצעות הטובות ביותר</td></tr>
+  <tr><td class="ltr" style="text-align:left"><code>GET /api/users/:id</code></td><td>פרופיל מועמד ופירוק הציון (פרטי קשר רק בהתאמה הדדית)</td></tr>
+  <tr><td class="ltr" style="text-align:left"><code>POST/DELETE /api/interests/:userId</code> · <code>GET /api/interests</code></td><td>שליחה או ביטול של עניין · רשימות הדדיות, רוצים להכיר אותי, שלחתי</td></tr>
+  <tr><td class="ltr" style="text-align:left"><code>POST /api/blocks/:userId</code> · <code>POST /api/reports</code></td><td>חסימה ודיווח</td></tr>
+</table>
+
+</body>
+</html>
