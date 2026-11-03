@@ -22,7 +22,7 @@ The maintainer is a student and writes in Hebrew. Reply in Hebrew unless asked o
 
 - `conversation.md`: running log of the work with Claude, in Hebrew. It feeds spec section 6. Append to it; don't rewrite earlier entries.
 - `part-a/assignment-part-a.pdf`: the assignment for part A.
-- `part-a/private/` (git-ignored, local only): the partner's original spec, and `spec-with-names.pdf`, the copy with both names and ID numbers on the cover that actually gets submitted. **The repository is public, so names and ID numbers must never be committed.** To make the submission copy, fill the cover placeholders in a temporary copy of `spec.html`, export it into `part-a/private/`, and don't commit that copy.
+- `part-a/private/` (git-ignored, local only): the partner's original spec, and `spec-with-names.pdf`, the copy with both names and ID numbers on the cover that actually gets submitted. **The repository is public, so names and ID numbers must never be committed.** The public cover has no names row at all. To make the submission copy, add a "מגישים" row with both names and IDs to the cover table in a temporary copy of `spec.html`, export it into `part-a/private/`, and don't commit that copy.
 - `part-a/spec.html`: the source of the spec. Edit this, never the PDF.
 - `part-a/spec.pdf`: the submitted file, exported from `spec.html`.
 
