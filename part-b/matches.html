@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoomMatch - ההתאמות שלי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="has-nav">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="matches.html">⌂ RoomMatch</a>
+      <nav class="main-nav">
+        <a href="matches.html" class="active">🔍 ההתאמות שלי</a>
+        <a href="mutual.html">♡ הדדיות <span class="badge" id="mutualBadge" hidden></span></a>
+        <a href="profile.html">👤 הפרופיל שלי</a>
+        <button type="button" id="logoutBtn">↩ יציאה</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="matches-layout">
+    <!-- סינון ומיון -->
+    <aside class="card filters">
+      <h2>סינון</h2>
+      <form id="filtersForm" class="form">
+        <div class="field">
+          <label for="minScore">ציון מינימלי: <output id="minScoreValue">40</output></label>
+          <input id="minScore" type="range" min="40" max="90" step="5" value="40">
+        </div>
+        <div class="field">
+          <label for="hoodFilter">שכונה</label>
+          <select id="hoodFilter"></select>
+        </div>
+        <div class="field">
+          <label for="sortBy">מיון</label>
+          <select id="sortBy">
+            <option value="score">לפי התאמה</option>
+            <option value="budget">לפי תקציב (מהנמוך)</option>
+            <option value="age">לפי גיל</option>
+          </select>
+        </div>
+      </form>
+      <p class="muted" style="margin-top:12px">רוצים לשנות תקציב או הרגלים? <a href="profile.html">עריכת הפרופיל</a></p>
+    </aside>
+
+    <section>
+      <h1 id="resultsTitle">ההתאמות שלי</h1>
+      <div id="matchList" class="match-list"></div>
+      <div id="emptyState" class="card empty-state hidden"></div>
+    </section>
+  </main>
+
+  <!-- חלון "יש התאמה הדדית" -->
+  <div id="matchModal" class="modal-backdrop hidden">
+    <div class="card modal">
+      <div class="emoji">🎉</div>
+      <h2>יש התאמה הדדית!</h2>
+      <p id="matchModalText"></p>
+      <a href="mutual.html" class="btn btn-accent">לפרטי הקשר</a>
+      <button type="button" class="link-btn" id="closeModalBtn">להמשיך לגלול</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">RoomMatch · פרויקט בקורס בניית מערכות מבוססות WEB · אוניברסיטת בן-גוריון</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/match.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/matches.js"></script>
+</body>
+</html>

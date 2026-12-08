@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoomMatch - הפרופיל שלי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="has-nav">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="matches.html">⌂ RoomMatch</a>
+      <nav class="main-nav">
+        <a href="matches.html">🔍 ההתאמות שלי</a>
+        <a href="mutual.html">♡ הדדיות <span class="badge" id="mutualBadge" hidden></span></a>
+        <a href="profile.html" class="active">👤 הפרופיל שלי</a>
+        <button type="button" id="logoutBtn">↩ יציאה</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>הפרופיל שלי</h1>
+    <p class="muted">4 שלבים קצרים, כ-3 דקות. ככל שתענו בכנות - ההתאמות יהיו מדויקות יותר.</p>
+
+    <ol class="progress" id="progress">
+      <li>1. עליי</li>
+      <li>2. הדירה</li>
+      <li>3. הרגלים</li>
+      <li>4. מה חשוב לי</li>
+    </ol>
+
+    <form id="profileForm" class="card" novalidate>
+      <!-- שלב 1: עליי -->
+      <fieldset class="step" data-step="1">
+        <legend>עליי</legend>
+        <div class="form">
+          <div class="row-2">
+            <div class="field">
+              <label for="firstName">שם פרטי</label>
+              <input id="firstName" type="text">
+              <small class="error" id="firstName-error"></small>
+            </div>
+            <div class="field">
+              <label for="age">גיל</label>
+              <input id="age" type="number" min="18" max="40">
+              <small class="error" id="age-error"></small>
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend>מגדר</legend>
+            <div class="options" id="gender">
+              <label class="option"><input type="radio" name="gender" value="f"><span>אישה</span></label>
+              <label class="option"><input type="radio" name="gender" value="m"><span>גבר</span></label>
+            </div>
+            <small class="error" id="gender-error"></small>
+          </fieldset>
+          <div class="row-2">
+            <div class="field">
+              <label for="faculty">פקולטה</label>
+              <select id="faculty"></select>
+            </div>
+            <div class="field">
+              <label for="year">שנת לימודים</label>
+              <select id="year"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="about">קצת עליי <span class="muted">(רשות)</span></label>
+            <textarea id="about" rows="3" maxlength="300" placeholder="למשל: לומדת הנדסה, אוהבת לבשל, עובדת בערבים"></textarea>
+            <span class="counter" id="aboutCounter">0/300</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- שלב 2: הדירה -->
+      <fieldset class="step hidden" data-step="2">
+        <legend>הדירה שאני מחפש/ת</legend>
+        <div class="form">
+          <div class="row-2">
+            <div class="field">
+              <label for="budgetMin">תקציב מינימום (₪ לחודש)</label>
+              <input id="budgetMin" type="number" min="500" max="6000" step="50">
+              <small class="error" id="budgetMin-error"></small>
+            </div>
+            <div class="field">
+              <label for="budgetMax">תקציב מקסימום (₪ לחודש)</label>
+              <input id="budgetMax" type="number" min="500" max="6000" step="50">
+              <small class="error" id="budgetMax-error"></small>
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend>שכונות מועדפות <span class="muted">(אחת או יותר)</span></legend>
+            <div class="options" id="hoods"></div>
+            <small class="error" id="hoods-error"></small>
+          </fieldset>
+          <div class="row-2">
+            <div class="field">
+              <label for="moveIn">תאריך כניסה</label>
+              <input id="moveIn" type="date">
+              <small class="error" id="moveIn-error"></small>
+            </div>
+            <div class="field">
+              <label for="genderPref">אני מחפש/ת</label>
+              <select id="genderPref">
+                <option value="any">לא משנה לי</option>
+                <option value="f">שותפות בלבד</option>
+                <option value="m">שותפים בלבד</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- שלב 3: הרגלים - השאלות נוצרות ב-JS מתוך TRAITS -->
+      <fieldset class="step hidden" data-step="3">
+        <legend>ההרגלים שלי</legend>
+        <div id="habitsBox"></div>
+        <small class="error" id="habits-error"></small>
+      </fieldset>
+
+      <!-- שלב 4: מה חשוב לי - נוצר ב-JS -->
+      <fieldset class="step hidden" data-step="4">
+        <legend>כמה חשוב לי שהשותפים יהיו דומים לי?</legend>
+        <p class="muted">"חובה" = מי שלא מתאים בזה לא יופיע לך בכלל.</p>
+        <div id="importanceBox"></div>
+        <small class="error" id="importance-error"></small>
+      </fieldset>
+
+      <div class="step-buttons">
+        <button type="button" class="btn" id="prevBtn">→ הקודם</button>
+        <button type="button" class="btn btn-primary" id="nextBtn">הבא ←</button>
+        <button type="submit" class="btn btn-accent hidden" id="submitBtn">שמירה וחיפוש התאמות</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">RoomMatch · פרויקט בקורס בניית מערכות מבוססות WEB · אוניברסיטת בן-גוריון</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

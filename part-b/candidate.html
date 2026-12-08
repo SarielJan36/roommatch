@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoomMatch - פרופיל מועמד</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="has-nav">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="matches.html">⌂ RoomMatch</a>
+      <nav class="main-nav">
+        <a href="matches.html">🔍 ההתאמות שלי</a>
+        <a href="mutual.html">♡ הדדיות <span class="badge" id="mutualBadge" hidden></span></a>
+        <a href="profile.html">👤 הפרופיל שלי</a>
+        <button type="button" id="logoutBtn">↩ יציאה</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <a href="matches.html">→ חזרה להתאמות</a>
+    <!-- התוכן נבנה ב-JS לפי המועמד שב-URL (candidate.html?id=1) -->
+    <section id="candidateView" class="card" style="margin-top:12px"></section>
+  </main>
+
+  <footer class="site-footer">RoomMatch · פרויקט בקורס בניית מערכות מבוססות WEB · אוניברסיטת בן-גוריון</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/match.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/candidate.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoomMatch - התאמות הדדיות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="has-nav">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="matches.html">⌂ RoomMatch</a>
+      <nav class="main-nav">
+        <a href="matches.html">🔍 ההתאמות שלי</a>
+        <a href="mutual.html" class="active">♡ הדדיות <span class="badge" id="mutualBadge" hidden></span></a>
+        <a href="profile.html">👤 הפרופיל שלי</a>
+        <button type="button" id="logoutBtn">↩ יציאה</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>התאמות הדדיות</h1>
+    <div class="tabs">
+      <button class="tab active" type="button" data-tab="mutual">הדדיות</button>
+      <button class="tab" type="button" data-tab="received">התעניינו בי</button>
+      <button class="tab" type="button" data-tab="sent">שלחתי</button>
+    </div>
+    <section id="mutualList" class="match-list"></section>
+  </main>
+
+  <footer class="site-footer">RoomMatch · פרויקט בקורס בניית מערכות מבוססות WEB · אוניברסיטת בן-גוריון</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/match.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/mutual.js"></script>
+</body>
+</html>

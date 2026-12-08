@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoomMatch - כניסה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">⌂ RoomMatch</a>
+    </div>
+  </header>
+
+  <main class="auth-layout">
+    <section class="hero">
+      <h1>שותף שמתאים לך - לא רק לתקציב</h1>
+      <p class="muted">RoomMatch מחשבת ציון התאמה מוסבר בין סטודנטים שמחפשים שותפים בבאר שבע - לפי תקציב, שכונה והרגלי חיים.</p>
+      <ul class="values">
+        <li>🎯 ציון התאמה לכל מועמד, עם הסבר במילים</li>
+        <li>🔒 הטלפון שלך נחשף רק בהתאמה הדדית</li>
+        <li>📍 מכירה את השכונות של באר שבע</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="tabs">
+        <button class="tab active" type="button" data-tab="login">כניסה</button>
+        <button class="tab" type="button" data-tab="register">הרשמה</button>
+      </div>
+
+      <!-- טופס כניסה -->
+      <form id="loginForm" class="form" novalidate>
+        <div class="field">
+          <label for="loginEmail">אימייל</label>
+          <input id="loginEmail" type="email" autocomplete="email">
+          <small class="error" id="loginEmail-error"></small>
+        </div>
+        <div class="field">
+          <label for="loginPassword">סיסמה</label>
+          <input id="loginPassword" type="password" autocomplete="current-password">
+          <small class="error" id="loginPassword-error"></small>
+        </div>
+        <p class="form-error" id="loginGeneral"></p>
+        <button class="btn btn-primary" type="submit" id="loginBtn">כניסה</button>
+      </form>
+
+      <!-- טופס הרשמה -->
+      <form id="registerForm" class="form hidden" novalidate>
+        <div class="row-2">
+          <div class="field">
+            <label for="regFirstName">שם פרטי</label>
+            <input id="regFirstName" type="text" autocomplete="given-name">
+            <small class="error" id="regFirstName-error"></small>
+          </div>
+          <div class="field">
+            <label for="regLastName">שם משפחה</label>
+            <input id="regLastName" type="text" autocomplete="family-name">
+            <small class="error" id="regLastName-error"></small>
+          </div>
+        </div>
+        <div class="field">
+          <label for="regEmail">אימייל</label>
+          <input id="regEmail" type="email" autocomplete="email">
+          <small class="error" id="regEmail-error"></small>
+        </div>
+        <div class="field">
+          <label for="regPhone">טלפון <span class="muted">(ייחשף רק בהתאמה הדדית)</span></label>
+          <input id="regPhone" type="tel" placeholder="050-1234567" autocomplete="tel">
+          <small class="error" id="regPhone-error"></small>
+        </div>
+        <div class="field">
+          <label for="regPassword">סיסמה <span class="muted">(לפחות 6 תווים)</span></label>
+          <input id="regPassword" type="password" autocomplete="new-password">
+          <small class="error" id="regPassword-error"></small>
+        </div>
+        <div class="field">
+          <label class="checkbox-line"><input id="regTerms" type="checkbox"> אני מאשר/ת את תנאי השימוש</label>
+          <small class="error" id="regTerms-error"></small>
+        </div>
+        <button class="btn btn-primary" type="submit">הרשמה והמשך לשאלון</button>
+      </form>
+
+      <div class="demo-box">
+        <span class="muted">רק רוצים לראות איך זה עובד?</span>
+        <button id="demoBtn" class="link-btn" type="button">כניסה מהירה עם משתמשת לדוגמה (נועה)</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">RoomMatch · פרויקט בקורס בניית מערכות מבוססות WEB · אוניברסיטת בן-גוריון</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
